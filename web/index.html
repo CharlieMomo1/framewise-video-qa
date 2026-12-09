@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111311" />
+    <meta name="description" content="Ask a question about a video and jump to the moment that answers it." />
+    <title>Framewise — Ask your video</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Framewise home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>framewise</span>
+      </a>
+      <div class="topbar-right">
+        <span class="beta-label"><i></i> VIDEO INTELLIGENCE</span>
+        <button class="icon-button" id="settings-toggle" aria-label="Open access settings" title="Access settings">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z" stroke="currentColor" stroke-width="1.5"/><path d="m19.4 15 .1.1a1.8 1.8 0 0 1-2.5 2.5l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.3a1.8 1.8 0 0 1-3.6 0v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1.1A1.8 1.8 0 0 1 4.9 15l.1-.1a1.7 1.7 0 0 0-1.2-2.9h-.3a1.8 1.8 0 0 1 0-3.6h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a1.8 1.8 0 0 1 2.5-2.5l.1.1a1.7 1.7 0 0 0 2.9-1.2v-.3a1.8 1.8 0 0 1 3.6 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1A1.8 1.8 0 0 1 19.3 5l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.3a1.8 1.8 0 0 1 0 3.6h-.2a1.7 1.7 0 0 0-1.1 3.4Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="intro">
+        <div class="eyebrow"><span class="eyebrow-line"></span> YOUR VIDEO, UNDERSTOOD</div>
+        <h1>Skip to the <em>good part.</em></h1>
+        <p class="intro-copy">Drop in a video. Ask what happened. Get a clear answer with the moment it came from.</p>
+      </section>
+
+      <section class="workspace" aria-label="Video question and answer workspace">
+        <div class="source-panel panel">
+          <div class="panel-heading">
+            <div class="step-badge">01</div>
+            <div><div class="panel-title">Bring a video</div><div class="panel-subtitle">Start with a file or a public link</div></div>
+          </div>
+
+          <div class="source-switch" role="tablist" aria-label="Video source type">
+            <button class="source-tab active" id="tab-upload" role="tab" aria-selected="true" aria-controls="upload-pane">Upload a file</button>
+            <button class="source-tab" id="tab-youtube" role="tab" aria-selected="false" aria-controls="youtube-pane">YouTube link</button>
+          </div>
+
+          <div class="source-pane" id="upload-pane" role="tabpanel" aria-labelledby="tab-upload">
+            <label class="dropzone" id="dropzone" for="video-file">
+              <input type="file" id="video-file" accept="video/mp4,video/webm,video/quicktime,video/mpeg,video/x-msvideo,video/3gpp" />
+              <span class="upload-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4M5 15v3.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="drop-title" id="file-label">Drop a clip here, or <b>browse</b></span>
+              <span class="drop-note">MP4, MOV, WebM · up to 25 MB</span>
+            </label>
+            <div class="upload-progress hidden" id="upload-progress"><span class="spinner"></span><span id="upload-status">Preparing your video…</span></div>
+            <div class="file-ready hidden" id="file-ready">
+              <span class="file-check">✓</span><span class="file-ready-name" id="ready-name"></span>
+              <button class="text-button" id="remove-video" type="button">Remove</button>
+            </div>
+          </div>
+
+          <div class="source-pane hidden" id="youtube-pane" role="tabpanel" aria-labelledby="tab-youtube">
+            <label class="field-label" for="youtube-url">Public YouTube URL</label>
+            <div class="link-input-wrap"><span class="link-icon">↗</span><input id="youtube-url" type="url" placeholder="https://youtube.com/watch?v=…" autocomplete="off"/><button id="use-link" class="mini-arrow" type="button" aria-label="Use video link">↗</button></div>
+            <div class="hint-line"><span class="hint-dot"></span>Public videos only</div>
+            <div class="file-ready hidden" id="youtube-ready"><span class="file-check">✓</span><span class="file-ready-name">YouTube video ready</span><button class="text-button" id="remove-link" type="button">Remove</button></div>
+          </div>
+
+          <div class="privacy-note"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="4.5" y="8.5" width="11" height="8" rx="2" stroke="currentColor" stroke-width="1.3"/><path d="M7 8V5.8a3 3 0 0 1 6 0V8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><span>Your file is processed by Gemini and is not saved by this app.</span></div>
+
+          <div class="video-preview hidden" id="video-preview">
+            <video id="video-player" controls playsinline></video>
+            <iframe id="youtube-player" title="Selected YouTube video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+        </div>
+
+        <div class="qa-panel panel">
+          <div class="panel-heading">
+            <div class="step-badge">02</div>
+            <div><div class="panel-title">Ask away</div><div class="panel-subtitle">Get answers grounded in your video</div></div>
+          </div>
+          <div class="empty-state" id="empty-state">
+            <div class="empty-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-play">▶</div><div class="art-star star-one">✳</div><div class="art-star star-two">✳</div><div class="art-pulse"></div></div>
+            <div class="empty-title">Your next question starts here</div>
+            <p>Add a video on the left, then ask about a detail, a moment, or the big picture.</p>
+          </div>
+          <div class="conversation hidden" id="conversation" aria-live="polite"></div>
+          <form class="question-form" id="question-form">
+            <label class="sr-only" for="question">Ask a question about the video</label>
+            <textarea id="question" rows="1" placeholder="Ask anything about the video…" maxlength="500" disabled></textarea>
+            <button class="send-button" id="send-button" type="submit" aria-label="Ask question" disabled><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13M10 4l6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </form>
+          <div class="composer-foot"><span id="composer-hint">Add a video to start asking</span><span class="key-hint">ENTER TO SEND <kbd>↵</kbd></span></div>
+        </div>
+      </section>
+
+      <section class="suggestions" id="suggestions">
+        <span class="suggest-label">TRY ASKING</span>
+        <button class="suggestion" data-question="What are the main ideas in this video?">What are the main ideas?</button>
+        <button class="suggestion" data-question="What happens near the beginning?">What happens at the start?</button>
+        <button class="suggestion" data-question="What should I remember from this?">What should I remember?</button>
+      </section>
+
+      <div class="toast hidden" id="toast" role="status"></div>
+      <footer class="footer"><span>Framewise <span class="footer-dot">·</span> a tiny tool for long videos</span><a href="https://github.com/" target="_blank" rel="noreferrer">Built with Gemini <span aria-hidden="true">↗</span></a></footer>
+    </main>
+
+    <dialog class="settings-dialog" id="settings-dialog">
+      <form method="dialog" class="dialog-head"><div><div class="dialog-eyebrow">OPTIONAL</div><h2>App access</h2></div><button class="icon-button" aria-label="Close settings">×</button></form>
+      <label class="field-label" for="access-code">Shared access code</label>
+      <input class="access-input" id="access-code" type="password" placeholder="Only needed for a protected demo" autocomplete="off" />
+      <p class="dialog-note">If the hosted demo asks for a code, enter it here. The code stays in this browser.</p>
+      <button class="primary-button" id="save-access" type="button">Save code</button>
+    </dialog>
+    <script src="/assets/app.js" defer></script>
+  </body>
+</html>
