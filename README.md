@@ -2,9 +2,7 @@
 
 **Ask a video a question. Get a concise answer and jump to the moment it came from.**
 
-Framewise turns the CS410 MP3 VideoRAG assignment into a small, serverless video question-answering app. Add a short video file or a public YouTube link, ask a question in plain English, and get an answer grounded in the video. The app asks Gemini to include approximate timestamps when they help, with clickable time links for YouTube sources and jump-to-time controls for uploaded clips.
-
-The original assignment explored timestamped transcripts, visual descriptions, BM25 retrieval, question routing, summaries, and evaluation. This portfolio version focuses on one clear workflow: direct multimodal video Q&A. It is a new application, not a copy of the course notebook or a claim that the assignment itself was deployed.
+Framewise is a serverless video question-answering app. Add a short video file or a public YouTube link, ask a question in plain English, and get an answer grounded in the video. The app asks Gemini to include approximate timestamps when they help, with clickable time links for YouTube sources and jump-to-time controls for uploaded clips.
 
 ## What it does
 
@@ -98,6 +96,3 @@ The upload endpoint caps request files at 25 MB so uploads fit comfortably below
 
 Python · FastAPI · Google Gen AI SDK · Gemini video understanding · vanilla JavaScript · Google Cloud Run
 
-## Project origin
-
-Reimagined from the VideoRAG work in **CS410 MP3**. The course notebook remains separate; this repository contains the portfolio application and its own deployment path.
